@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#51655C">
+  <meta name="description" content="三浦">
+  <title>三浦</title>
+  <style>
+    :root {
+      --accent: #51655C;
+      --deep: #263a32;
+      --deepest: #1d2d27;
+      --page: #e8efeb;
+      --surface: #f8fbf9;
+      --surface-2: #dce7e1;
+      --line: #bdcbc3;
+      --ink: #26352e;
+      --muted: #63736b;
+      --white: #fbfdfb;
+      --shadow: 0 18px 48px rgba(31, 49, 40, .13);
+      --width: 440px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(81,101,92,.12) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 87% 72%, rgba(81,101,92,.10) 0 1px, transparent 1.8px),
+        var(--page);
+      background-size: 24px 24px, 31px 31px, auto;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.8;
+    }
+    a { color: inherit; }
+    .page {
+      width: min(var(--width), 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px 20px 42px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Intro: typographic header, intentionally different from a large image banner */
+    .intro {
+      position: relative;
+      padding: 24px 18px 27px;
+      margin-bottom: 22px;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--accent);
+      border-radius: 5px 34px 5px 34px;
+    }
+    .intro::before {
+      content: "M";
+      position: absolute;
+      right: 10px;
+      bottom: -66px;
+      color: rgba(255,255,255,.075);
+      font: italic 210px/1 Georgia, serif;
+      pointer-events: none;
+    }
+    .intro-inner { position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 7px;
+      color: #dce7e1;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .25em;
+    }
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.25;
+      letter-spacing: .12em;
+    }
+    .descriptor {
+      margin: 9px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .motto {
+      margin: 17px 0 0;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255,255,255,.35);
+      color: #f1f6f3;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .notice {
+      margin: 0 0 17px;
+      padding: 15px 16px 16px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: 3px 15px 15px 3px;
+      background: var(--surface-2);
+    }
+    .notice h2, .section-heading {
+      margin: 0 0 5px;
+      color: var(--deep);
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: .04em;
+    }
+    .notice p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .section {
+      margin-top: 17px;
+      padding: 18px 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px 4px 15px 4px;
+      background: var(--white);
+    }
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+    .section-heading::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--accent);
+    }
+    .section p {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.95;
+      overflow-wrap: anywhere;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section strong { color: var(--ink); font-weight: 700; }
+    .subheading {
+      margin: 16px 0 5px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--line);
+      color: var(--deep);
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+    .subheading:first-of-type { margin-top: 0; }
+    .list-lines { line-height: 1.9 !important; }
+    .warning {
+      padding: 11px 12px;
+      border-radius: 9px;
+      background: #edf2ef;
+      color: var(--deep) !important;
+    }
+
+    .links {
+      display: grid;
+      gap: 11px;
+      margin-top: 23px;
+    }
+    .link-card {
+      display: grid;
+      grid-template-columns: 54px 1fr 18px;
+      align-items: center;
+      gap: 12px;
+      min-height: 82px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px 4px 13px 4px;
+      background: var(--deep);
+      color: var(--white);
+      text-decoration: none;
+      box-shadow: 0 5px 0 rgba(38,58,50,.08);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      box-shadow: 0 8px 16px rgba(38,58,50,.12);
+    }
+    .link-symbol {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+      color: #e2ece6;
+      font: 22px Georgia, serif;
+    }
+    .link-title { display: block; font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+    .link-caption { display: block; margin-top: 1px; color: #d5e1da; font-size: 11px; }
+    .arrow { color: #d5e1da; font-size: 19px; }
+    .link-note {
+      margin: 9px 2px 0;
+      color: #829087;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: #819087;
+      font: 10px Georgia, serif;
+      letter-spacing: .16em;
+      text-align: center;
+    }
+
+    @media (max-width: 360px) {
+      .page { padding: 17px 13px 32px; }
+      .intro { padding: 20px 15px 22px; }
+      h1 { font-size: 30px; }
+      .section { padding: 15px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div class="intro-inner">
+        <p class="eyebrow">ABOUT ME</p>
+        <h1>三浦</h1>
+        <p class="descriptor">包括的青江こねこねマン</p>
+        <p class="motto">他人が何を言おうと、それを覆すだけの事を成せばいいのさ。</p>
+      </div>
+    </header>
+
+    <aside class="notice" aria-labelledby="notice-title">
+      <h2 id="notice-title">お知らせ</h2>
+      <p>AI学習・無断転載・自作発言・金銭の絡む使用おやめください。</p>
+    </aside>
+
+    <section class="section" aria-labelledby="about-title">
+      <h2 class="section-heading" id="about-title">三浦について</h2>
+      <p>いわゆる夢女。アイコンは気分でコロコロ変わります。</p>
+      <p>自認は字書きですが出力物はそれに限りません。人を選ぶ作品が多いです。</p>
+      <p>にかさに含むさに刀さには基本オリ主（便宜的な表現）と男士の物語だと考えているため、オリ主の性別や恋愛感情の有無には興味がありません。</p>
+      <p>メディミ履修中。<br>あやかし譚は青江を好きになったきっかけなのでお気に入り。<br>刀ミュ青江単騎も何度も見返しています。</p>
+      <p>趣味関連の金銭面は概ね自立済み。</p>
+    </section>
+
+    <section class="section" aria-labelledby="honmaru-title">
+      <h2 class="section-heading" id="honmaru-title">弊本丸について</h2>
+      <p class="list-lines">
+        <strong>武蔵国</strong>　2026.3〜<br>
+        保存会加入済み<br>
+        初期刀・山姥切国広<br>
+        初鍛刀・謙信景光<br>
+        近侍・にっかり青江（累積・450M+）
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="avoid-title">
+      <h2 class="section-heading" id="avoid-title">地雷について</h2>
+      <p><strong>石かり・神剣組・青江"受け"の刀刀CP・幼児化</strong></p>
+      <p class="warning">ミュート済。繋がれません。フォロー・いいね・RPはご自由にどうぞ。</p>
+    </section>
+
+    <section class="section" aria-labelledby="locked-title">
+      <h2 class="section-heading" id="locked-title">鍵垢について</h2>
+      <p><strong>相互成人向け。夢非夢属性問わず。</strong></p>
+      <h3 class="subheading">各一</h3>
+      <p class="list-lines">
+        鯰尾藤四郎さん / Iちゃん<br>
+        山姥切長義さん / Yさん<br>
+        笹貫さん / Sさん<br>
+        鶯丸さん / Oさん
+      </p>
+      <h3 class="subheading">相互のご贔屓</h3>
+      <p>肥前忠広さん / へし切長谷部さん / 明石国行さん / 京極正宗さん / 蜂須賀虎徹さん / 歌仙兼定さん / 亀甲貞宗さん / 桑名江さん / 大典太光世さん / 日光一文字さん</p>
+    </section>
+
+    <nav class="links" aria-label="外部リンク">
+      <!-- hrefのURLを自分のアカウント・サイトのURLに変更してください -->
+      <a class="link-card" href="https://x.com/kokeroyama" data-placeholder-link>
+        <span class="link-symbol" aria-hidden="true">極</span>
+        <span>
+          <span class="link-title">三浦（極）</span>
+          <span class="link-caption">自己投影夢</span>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://wavebox.me/wave/b49modrdy8tq1523/" target="_blank" rel="noopener noreferrer">
+        <span class="link-symbol" aria-hidden="true">✳</span>
+        <span>
+          <span class="link-title">wavebox</span>
+          <span class="link-caption">お寿司ください</span>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://aoe190927.github.io/" data-placeholder-link>
+        <span class="link-symbol" aria-hidden="true">⌂</span>
+        <span>
+          <span class="link-title">セミゼミナール</span>
+          <span class="link-caption">個人サイト</span>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <footer>三浦 / <span id="year"></span></footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // URL未設定のリンクを誤って開かないようにする
+    document.querySelectorAll("[data-placeholder-link]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (link.getAttribute("href") === "#") {
+          event.preventDefault();
+          alert("このリンクのURLはまだ設定されていません。index.html内のhrefを書き換えてください。");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
